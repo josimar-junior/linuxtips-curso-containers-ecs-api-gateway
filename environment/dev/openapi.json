@@ -1,0 +1,60 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Linuxtips App API (Private)",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/version": {
+      "get": {
+        "x-amazon-apigateway-integration": {
+          "responses": {
+            "default": {
+                "statusCode": "200"
+            }
+          },
+          "httpMethod": "GET",
+          "type": "http_proxy",
+          "uri": "http://app.linuxtips-ecs-cluster.internal.com/version",
+          "PassthroughBehavior": "WHEN_NO_MATCH",
+          "connectionType": "VPC_LINK",
+          "connectionId": "${stageVariables.vpcLinkId}"
+        }
+      }
+    },
+    "/healthcheck": {
+      "get": {
+        "x-amazon-apigateway-integration": {
+          "responses": {
+            "default": {
+                "statusCode": "200"
+            }
+          },
+          "httpMethod": "GET",
+          "type": "http_proxy",
+          "uri": "http://app.linuxtips-ecs-cluster.internal.com/healthcheck",
+          "PassthroughBehavior": "WHEN_NO_MATCH",
+          "connectionType": "VPC_LINK",
+          "connectionId": "${stageVariables.vpcLinkId}"
+        }
+      }
+    },
+    "/files": {
+      "get": {
+        "x-amazon-apigateway-integration": {
+          "responses": {
+            "default": {
+                "statusCode": "200"
+            }
+          },
+          "httpMethod": "GET",
+          "type": "http_proxy",
+          "uri": "http://app.linuxtips-ecs-cluster.internal.com/files",
+          "PassthroughBehavior": "WHEN_NO_MATCH",
+          "connectionType": "VPC_LINK",
+          "connectionId": "${stageVariables.vpcLinkId}"
+        }
+      }
+    }
+  }
+}

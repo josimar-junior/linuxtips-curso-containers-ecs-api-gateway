@@ -27,6 +27,28 @@ resource "aws_api_gateway_stage" "app_api" {
   rest_api_id   = aws_api_gateway_rest_api.app_api.id
   stage_name    = var.environment
 
+  access_log_settings {
+    destination_arn = aws_cloudwatch_log_group.app-api.arn
+
+    format = jsonencode({
+      requestId         = "$context.requestId",
+      ip                = "$context.identity.sourceIp",
+      caller            = "$context.identity.caller",
+      user              = "$context.identity.user",
+      requestTime       = "$context.requestTime",
+      httpMethod        = "$context.httpMethod",
+      resourcePath      = "$context.resourcePath",
+      status            = "$context.status",
+      protocol          = "$context.protocol",
+      responseLength    = "$context.responseLength",
+      responseTime      = "$context.responseLatency",
+      responseBody      = "$context.responseBody",
+      integrationStatus = "$context.integrationStatus",
+      errorMessage      = "$context.error.message",
+      errorType         = "$context.error.responseType"
+    })
+  }
+
   variables = {
     vpcLinkId = data.aws_ssm_parameter.vpc_link.value
   }
@@ -39,7 +61,12 @@ resource "aws_api_gateway_method_settings" "app_api" {
   method_path = "*/*"
 
   settings {
-    throttling_rate_limit  = 1
-    throttling_burst_limit = 1
+    throttling_rate_limit  = 10
+    throttling_burst_limit = 10
+
+    logging_level = "INFO"
+
+    metrics_enabled    = true
+    data_trace_enabled = true
   }
 }

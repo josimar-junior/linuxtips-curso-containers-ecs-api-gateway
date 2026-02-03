@@ -7,16 +7,26 @@
   "paths": {
     "/version": {
       "get": {
+        "responses": {
+          "200": {
+            "description": "200 response"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
         "x-amazon-apigateway-integration": {
           "responses": {
             "default": {
-                "statusCode": "200"
+              "statusCode": "200"
             }
           },
           "httpMethod": "GET",
           "type": "http_proxy",
           "uri": "http://app.linuxtips-ecs-cluster.internal.com/version",
-          "PassthroughBehavior": "WHEN_NO_MATCH",
+          "passthroughBehavior": "when_no_match",
           "connectionType": "VPC_LINK",
           "connectionId": "${stageVariables.vpcLinkId}"
         }
@@ -24,16 +34,26 @@
     },
     "/healthcheck": {
       "get": {
+        "responses": {
+          "200": {
+            "description": "200 response"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
         "x-amazon-apigateway-integration": {
           "responses": {
             "default": {
-                "statusCode": "200"
+              "statusCode": "200"
             }
           },
           "httpMethod": "GET",
           "type": "http_proxy",
           "uri": "http://app.linuxtips-ecs-cluster.internal.com/healthcheck",
-          "PassthroughBehavior": "WHEN_NO_MATCH",
+          "passthroughBehavior": "when_no_match",
           "connectionType": "VPC_LINK",
           "connectionId": "${stageVariables.vpcLinkId}"
         }
@@ -41,19 +61,38 @@
     },
     "/files": {
       "get": {
+        "responses": {
+          "200": {
+            "description": "200 response"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
         "x-amazon-apigateway-integration": {
           "responses": {
             "default": {
-                "statusCode": "200"
+              "statusCode": "200"
             }
           },
           "httpMethod": "GET",
           "type": "http_proxy",
           "uri": "http://app.linuxtips-ecs-cluster.internal.com/files",
-          "PassthroughBehavior": "WHEN_NO_MATCH",
+          "passthroughBehavior": "when_no_match",
           "connectionType": "VPC_LINK",
           "connectionId": "${stageVariables.vpcLinkId}"
         }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "api_key": {
+        "type": "apiKey",
+        "name": "x-api-key",
+        "in": "header"
       }
     }
   }
